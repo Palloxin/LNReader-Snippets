@@ -1,7 +1,7 @@
 /////↓↓↓↓↓↓↓↓↓↓ 12h→24h time format
 chapter = document.querySelector('#LNReader-chapter');
 chapter.innerHTML = chapter.innerHTML
-.replace(/\b(?<!:|\d[\-–])(?:[1-9]|1[012]|0\d(?=[:\.]\d))(?:[\.:][0-5]\d)?(?:[\-–]| ?[AaPp]\.?[mM](?=\.[^\.]|\b))/g, '••••$&')//♦
+.replace(/\b(?<!:|\d[\-–])(?:[1-9]|1[012]|0\d(?=[:\.]\d))(?:[\.:][0-5]\d)?(?:[\-–]| ?[AaPp]\.?[mM](?=\.[^\.]|\b))/g, (_) => `••••${/\d\.\d/.test(_)?_.replace(/\.(?=\d)/g, ':'):_}`)//♦
 //↓ the . of ``a/pm.`` ends a phrase and continues
 .replace(/••••([\d:]+\s*[ap])\.?m\b/gi, (_, a)=> `••••${a.toLowerCase()}m.`)
 //↓ cases like 3-4 pm
@@ -9,7 +9,7 @@ chapter.innerHTML = chapter.innerHTML
 //↓ \d AM/PM indicates a different acronym
 .replace(/••••(?<=\bwith •+)(\d+ [ap])\.?m\b/g, (_, a) => `${a.toUpperCase()}M`)
 //↓ exception
-.replace(/••••12([:\.]\d+)?\s*([ap])\.?m(?:\.|\b)/g, (_, z,i)=> `${i==='a'?'00':'12'}${z||':00'}`)
+.replace(/••••12([:\.]\d+)?\s*([ap])\.?m(?:\.|\b)/g, (_, z,i)=> `${i=='a'?'00':'12'}${z||':00'}`)
 
 .replace(/••••(\d+)(?:[:\.](\d\d))?\s*([ap])m(?:\.|\b)/g, (_, a,b,c)=>{
     const h = +a;
