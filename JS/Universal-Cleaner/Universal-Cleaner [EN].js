@@ -18,6 +18,7 @@ imgs.push(Y); return "䷢䷢䷢"+imgs.length;})
 .replace(/<(em|span|[abip]|div)(?: [^>]+)?>\s*<\/\1>/g, '')
 .replace(/<table(?: [^>]+)?>[^]+?<\/table>/g, (_) => `<div style=\"overflow:scroll\">${_.replace(/(<\/?)p(?=[> ])/g, '$1div')}<\/div>`)//table overflow
 .replace(/=\"(?=[ >])/g, '=\"\"')//weird case
+.replace(/:(?=\/\/)(?<=http:)/g, 's:')//https
 //↑↑
 ///↓↓↓↓↓— 2
 .replace(/<p [^>]+>/g, '<p>')
