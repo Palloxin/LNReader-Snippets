@@ -3,6 +3,7 @@ chapter = document.querySelector('#LNReader-chapter');
 chapter.innerHTML = chapter.innerHTML
 
 //store images
+.replace(/:(?=\/\/)(?<=http:)/g, 's:')//https
 .replace(/=(?<=src=)\"[^\"]+\"[^>]*(?=>)/g, Y => {
 imgs.push(Y); return "䷢䷢䷢"+imgs.length;})
 //↓ — 0 || performance anchors (symbol=♦)
@@ -18,7 +19,6 @@ imgs.push(Y); return "䷢䷢䷢"+imgs.length;})
 .replace(/<(em|span|[abip]|div)(?: [^>]+)?>\s*<\/\1>/g, '')
 .replace(/<table(?: [^>]+)?>[^]+?<\/table>/g, (_) => `<div style=\"overflow:scroll\">${_.replace(/(<\/?)p(?=[> ])/g, '$1div')}<\/div>`)//table overflow
 .replace(/=\"(?=[ >])/g, '=\"\"')//weird case
-.replace(/:(?=\/\/)(?<=http:)/g, 's:')//https
 //↑↑
 ///↓↓↓↓↓— 2
 .replace(/<p [^>]+>/g, '<p>')
