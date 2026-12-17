@@ -3,15 +3,16 @@ chapter = document.querySelector('#LNReader-chapter');
 chapter.innerHTML = chapter.innerHTML
 
 //store images
+.replace(/:(?=\/\/)(?<=http:)/g, 's:')//https
 .replace(/=(?<=src=)\"[^\"]+\"[^>]*(?=>)/g, Y => {
 imgs.push(Y); return "䷢䷢䷢"+imgs.length;})
 //↓ — 0 || performance anchors (symbol=♦)
 .replace(/(^[^<]*(?:<input[^>]+>)?)[\s\n]*/, '$1♪')//♦start-chapter
 //↓↓— 1
 .replace(/[\u200b]/g, '')//zero-width space
-.replace(/\n+/g, '')
+.replaceAll('\n', '')
 .replace(/<title>[^<]*<\/title>/, '')//EPUBs
-.replace(/&nbsp;\s*/g, '\u00a0')//to include it with \s
+.replace(/&nbsp;\s*/g, '\u00a0')//to include it within \s
 .replace(/<span style=\"font-[^:]+: ?(bold|italic);?\">((?:[^](?!<span[> ]))*?<)\/span>/g, (_, a,b) => /^i/.test(a)?'<em>'+b+'/em>':'<strong>'+b+'/strong>')
 .replace(/\s+(?:(?=[’‘\'"”“]?<\/?(?:p|h[1-9]|div)[> ])|((?:<\/(?:[abi]|em|span|strong)>\s*)+))/g, (_, a) => a?`${a.replace(/\s/g, '')} `:'')//move out outer spaces
 .replace(/<div(?: [^>]+)?>((?!<(?:div|p|table)[> ])(?:[^](?!<(?:div|p|table)[> ]))*?)<\/div>/g, '<p>$1</p>')//div ➟ p
@@ -28,7 +29,6 @@ imgs.push(Y); return "䷢䷢䷢"+imgs.length;})
 .replace(/<br>\s*(?=<\/?p>)/g, '')
 ///↑↑↑↑↑
 //↓↓↓ —
-.replace(/<p><\/p>/g, '')//excessive <p>
 .replace(/^\s*|$/g, '<p></p>')
 .replace(/<(?:input type|\/?a\b)(?: [^>]+)?>/g, '')
 .replace(/(<h[1-4]>)<span>([^]+?)<\/span>/, '$1$2')
@@ -60,8 +60,7 @@ imgs.push(Y); return "䷢䷢䷢"+imgs.length;})
 //↑↑↑
 ///↓↓↓↓↓— three dots
 .replace(/\. ?…|…[\.\s]\.(?!\.)/g, '….')
-.replace(/(?:\s?\.\.\.|\s…\s*|(?:\s(?<!\..))?\. \. \.(?! \.) ?)/g, '…')
-.replace(/\.\.\b/g, '‥')
+.replace(/\s?(?:\.\.\.|(?<=\s)…)\s*/g, '…')
 .replace(/…(?<=(?:\w|[a-z][’\'\"\”])…)…?\.?(?=[A-Z]|[a-z])/g, '…⅞⅘ ')//thin space
 .replace(/⅞⅘\s(?=[TYVW])/g, ' ').replace(/⅞⅘/g, '')
 .replace(/…(?<=\W[\"\"‘“].)\s/g, '…')
@@ -88,6 +87,7 @@ imgs.push(Y); return "䷢䷢䷢"+imgs.length;})
 .replace(/\.[”\"]\.(?<=[“\"]\w+\b\..\.)/g, '”.')
 .replace(/<(?=\/?(?:p|div|h[1-9r]|br>\s*<br)(?: [^>]+)?>)/g, '𛖠<')//\u1b5a0
 .replace(/([\"“”])(?<!\=\")(?!>|\s[\"“”])([^\"“”𛖠]+)([\"”])(?<!=\")/g, '→→$1$2$3←←').replace(/𛖠/g, '')
+.replace(/\,([\"”]←←)(?=\s+→→[\"”“])/g, '$1,')// row of non-dialogues
 .replace(/\,([\"”]←←(?!(?:[^](?!\/p>|[\"”“][^a-z]))*?[\"”“][a-z])(?:<\/(?:strong|em|span|[bai])>)*|[\'\]’]\B)/g, '$1,')//regex101.com/r/ni3BdT/14
 .replace(/←←|→→/g, '')
 .replace(/,(?:,[, ]*|(?!(?:<\/?[a-z]+>)?[\s\d\”\"\’;])(?<=\D\,))/g, ', ')
@@ -176,7 +176,7 @@ imgs.push(Y); return "䷢䷢䷢"+imgs.length;})
 .replace(/[’‘](<♠+>)(?=[^♠<]+?[”’][^\w<]*<\/♠+>)/g, '$1‘')
 .replace(/“(<♠+>)(?=[^♠<]+?[”’][^\w<]*<\/♠+>)/g, '$1“')
 .replace(/(♠+(?<=[\!\?\;\.\,]<\/♠+)>)\s*(?=[”’\]\"])/g, '$1\u200a')
-.replace(/♠+(?<=\/♠+)>(?=[\"”’\'])/g, '$&\u200a')
+.replace(/♠+>(?<=\/♠+>)(?=[\"”’\'])/g, '$&\u200a')
 .replace(/♠+>/g, m => m == '♠>'?'i>':'em>')
 //↑↑↑↑↑↑
 .replace(/:(?![\s\d\/]|<\/p>)(?<=\w\:)/g, ': ')
@@ -190,7 +190,7 @@ imgs.push(Y); return "䷢䷢䷢"+imgs.length;})
 .replace(/’d\s(?=(?:(?:soon)\s)(?:become|bet|come|cast|cost|cut|hit|hurt|let|put|quit|read|run|set|shut|spread)\b)/g, ' would ')
 
 //’s => has
-.replace(/’s\b(?<=\b[A-Za-z][a-z]*’s)\s(?=\W?(?:(?:[a-z]{3}[a-z]+?ly\b(?<!\b(?:assemb|anoma|amphibo|alderf|acromega|anencepha|acrocepha|antic|acepha|adacty|adenomega|blowf|biweek|brol|botf|bimonth|butterf|blackf|brachycepha|brachydacty|blol|bobf|bullf|come|contume|catchf|cardiomega|cice|caval|clouter|clinocepha|chalcidf|clinodacty|caraco|capercal|caustici|dayf|didd|dragonf|dayli|disassemb|damself|dobsonf|dolichocepha|deaf|dactylomega|dulwil|dorrf|dividing|elder|embo|epibo|evange|ectrodacty|fami|firef|gadf|grizz|greenf|gallf|grayf|gorf|glossola|horsef|housef|hillbil|hepatomega|hydrocepha|hyperdacty|hemimetabo|holometabo|homophy|heterometabo|hankering|histophy|hyperdu|imperial|loblol|logodaeda|mayf|monopo|month|melancho|medf|megacepha|microcepha|macrocepha|megalocepha|macrencepha|mesal|morphophy|mingled|norther|nebu|nanocepha|nemophi|oversupp|oligopo|oxycepha|organophy|panop|philate|potbel|patchou|plagiocepha|polydacty|piccadil|puffing|pasila|perce|physiophy|quarter|quai|quirboil|reassemb|redbel|rockabil|rainf|sawf|sing|supp|sordid|subfami|semimonth|semiweek|skil|sandf|superfami|stonef|shadf|sowbel|shoof|shillyshal|scaphocepha|syndacty|splenomega|skel|schel|snakef|spongef|spongillaf|shee|scho|sawbel|siker|twil|trol|trifo|triweek|thyromega|towil|underbel|vermi|vigi|wool|week|whitef|whitebel|zoophi)ly)|all|almost|already|also|always|both|eve[nr]|first|half|just|kinda|long|last|never|no[wt]|once|often|still|since|somehow|then|truly|at least|long since|kind of|so easily|more or less)\s)?(?:existed|happened|remained|been|become|began|got|had)\b(?=\s))/g, ' has ')
+.replace(/’s\b(?<=\b[A-Za-z][a-z]*’s)\s(?=\W?(?:(?:[a-z]{3}[a-z]+?ly\b(?<!\b(?:acepha|acrocepha|acromega|adacty|adenomega|alderf|amphibo|anencepha|anoma|antic|assemb|bimonth|biweek|blackf|blol|blowf|bobf|botf|brachycepha|brachydacty|brol|bullf|butterf|capercal|caraco|cardiomega|catchf|caustici|caval|chalcidf|cice|clinocepha|clinodacty|clouter|come|contume|dactylomega|damself|dayf|dayli|deaf|didd|disassemb|dividing|dobsonf|dolichocepha|dorrf|dragonf|dulwil|ectrodacty|elder|embo|epibo|evange|fami|firef|gadf|gallf|glossola|gorf|grayf|greenf|grizz|hankering|hemimetabo|hepatomega|heterometabo|hillbil|histophy|holometabo|homophy|horsef|housef|hydrocepha|hyperdacty|hyperdu|imperial|loblol|logodaeda|macrencepha|macrocepha|mayf|medf|megacepha|megalocepha|melancho|mesal|microcepha|mingled|monopo|month|morphophy|nanocepha|nebu|nemophi|norther|oligopo|organophy|oversupp|oxycepha|panop|pasila|patchou|perce|philate|physiophy|piccadil|plagiocepha|polydacty|potbel|puffing|quai|quarter|quirboil|rainf|reassemb|redbel|rockabil|sandf|sawbel|sawf|scaphocepha|schel|scho|semimonth|semiweek|shadf|shee|shillyshal|shoof|siker|sing|skel|skil|snakef|sordid|sowbel|splenomega|spongef|spongillaf|stonef|subfami|superfami|supp|syndacty|thyromega|towil|trifo|triweek|trol|twil|underbel|vermi|vigi|week|whitebel|whitef|wool|zoophi)ly)|all|almost|already|also|always|both|eve[nr]|first|half|just|kinda|long|last|never|no[wt]|once|often|still|since|somehow|then|truly|at least|long since|kind of|so easily|more or less)\s)?(?:existed|happened|remained|been|become|began|done(?:\sthat)|got|had)\s)/g, ' has ')
 .replace(/’s\b(?<=\b[A-Za-z][a-z]*’s)\s(?=\W?(?:(?:never)\s)?(?:[a-z]+?ed(?<!(?:e|\b[^])ed)|agreed|awoken|a?risen|abone|b?eaten|[bs]een|begun|[bt]orne?|[bl]ent|[bf]ound|[bl]it|[bhr]idden|bitten|[bf]lown|broken?|br?ought|backslid|built|burnt|[ct]aught|chidden|clad|chosen|[cf]lung|crept|[dg]one|dug|disproven|drawn|[dhr]ove|dreamt|dr[au]nk|dealt|durst|dwelt|driven|[fl]ed|fallen|felt|[fs]ought|for(?:bidden|seen|gotten|given|egone|esawn|eseen|etold|saken)|freed|frozen|got|gotten|[gr]iven|grown|had|handwritten|hewn|heard|held|knelt|[kw]ept|known|inlaid|interwoven|interwound|[lps]aid|left|lost|leapt|lear?nt|made|meant|met|mis(?:dealt|done|heard|laid|lear?nt|laden|spe[ln]t|spoken|taken|taught|understood|written)|mown|overheard|overseen|partaken|proven|put|s[ae]wn|[st]old|sp?ent|shaken|strode|[st]hriven|smitten|shone|sho[dt]|sh?own|shrunk|s[mp]elt|strewn|s[pt]rung|stricken|stri[dv]+en|snuck|s?lain|shaven|s[hw]orn|slid|slung|spoken|spo?ilt|spun|sp?at|stood|stolen|str?uck|st?un[gk]|shat|stript|slunk|s[lw]ept|swum|swung|taken|trod|thought|thrown|understood|withdrawn|wo[kv]en|w?rung|won|written|worn)\s(?:me|them|us|her|hi[ms]|its?|my|your|our)\b)/g, ' has ')//no 'their'  –  no 'become/put/cut/ etc'
 //||has given us –
 ////↑↑↑↑↑ — regex101.com/r/h1H0nh

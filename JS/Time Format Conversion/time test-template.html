@@ -12,8 +12,9 @@
 #10<p>aa 12-14 a.m. buu</p>
 #11<p>aa (5 a.m.). That buu</p>
 #12<p>aa 11:30 a.m. buu</p>
-#13<p>a</p>
+#13<p>aa 2.30PM buu</p>
 #14<p>a</p>
+#15<p>a</p>
 
 
 
@@ -24,7 +25,8 @@
 /////↓↓↓↓↓↓↓↓↓↓ 12h→24h time format
 chapter = document.querySelector('#LNReader-chapter');
 chapter.innerHTML = chapter.innerHTML
-.replace(/\b(?<!:|\d[\-–])(?:[1-9]|1[012]|0\d(?=[:\.]\d))(?:[\.:][0-5]\d)?(?:[\-–]| ?[AaPp]\.?[mM](?=\.[^\.]|\b))/g, '••••$&')//♦
+//convert 2.30pm ↓
+.replace(/\b(?<!:|\d[\-–])(?:[1-9]|1[012]|0\d(?=[:\.]\d))(?:[\.:][0-5]\d)?(?:[\-–]| ?[AaPp]\.?[mM](?=\.[^\.]|\b))/g, (_) => `••••${/\d\.\d/.test(_)?_.replace(/\.(?=\d)/g, ':'):_}`)//♦
 //↓ the . of ``a/pm.`` ends a phrase and continues
 .replace(/••••([\d:]+\s*[ap])\.?m\b/gi, (_, a)=> `••••${a.toLowerCase()}m.`)
 //↓ cases like 3-4 pm
@@ -32,7 +34,7 @@ chapter.innerHTML = chapter.innerHTML
 //↓ \d AM/PM indicates a different acronym
 .replace(/••••(?<=\bwith •+)(\d+ [ap])\.?m\b/g, (_, a) => `${a.toUpperCase()}M`)
 //↓ exception
-.replace(/••••12([:\.]\d+)?\s*([ap])\.?m(?:\.|\b)/g, (_, z,i)=> `${i==='a'?'00':'12'}${z||':00'}`)
+.replace(/••••12([:\.]\d+)?\s*([ap])\.?m(?:\.|\b)/g, (_, z,i)=> `${i=='a'?'00':'12'}${z||':00'}`)
 
 .replace(/••••(\d+)(?:[:\.](\d\d))?\s*([ap])m(?:\.|\b)/g, (_, a,b,c)=>{
     const h = +a;
@@ -47,7 +49,7 @@ chapter.innerHTML = chapter.innerHTML
 .replace(/[\'’]clock(?<=\b(\w+) o[\'’]clock)\b/g, (_, a) => `’clock${{two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11}[a.toLowerCase()]||a}`)
 .replace(/\b(?:[1-9]|1[01]|[A-Za-z]+) o’clock(\w+)( (?:at|in the)\b(?<=\D(?:[7-9]|1[01]) (?:at|in the)) (?:night|evening)| in\b(?<=[1-9] in) the afternoon)?\b/g, (_, a,b) => `${b?+a+12:a} o’clock${b||''}`)
 //↑
-.replace(/(:\d\d|\b[AP]M)\.(?=[\.\,]|\s+[a-z]|[^.]\.)/g, '$1')
+.replace(/(:\d\d|\b[AP]M)\.(?=[\.\,]|\s+[a-z]|[^.][\.,]|\s*[\-–])/g, '$1')
 .replace(/••••(?=\d)/g, '')
 ;
 /////↑↑↑↑↑↑↑↑↑↑ – END
@@ -67,7 +69,7 @@ chapter.innerHTML = chapter.innerHTML
 .replace(/#10(?=<p>aa 12-14 a\.m\. buu)/, '✔️')
 .replace(/#11(?=<p>aa \(5:00\)\. That buu)/, '✔️')
 .replace(/#12(?=<p>aa 11:30 buu)/, '✔️')
-.replace(/#13(?=)/, '✔️')
+.replace(/#13(?=<p>aa 14:30 buu)/, '✔️')
 .replace(/#14(?=)/, '✔️')
 .replace(/#15(?=)/, '✔️')
 
@@ -78,4 +80,3 @@ chapter.innerText = chapter.outerHTML
 //↑↑ 
 </script>
 </html>
-
