@@ -60,8 +60,7 @@ imgs.push(Y); return "䷢䷢䷢"+imgs.length;})
 //↑↑↑
 ///↓↓↓↓↓— three dots
 .replace(/\. ?…|…[\.\s]\.(?!\.)/g, '….')
-.replace(/(?:\s?\.\.\.|\s…\s*|(?:\s(?<!\..))?\. \. \.(?! \.) ?)/g, '…')
-.replace(/\.\.\b/g, '‥')
+.replace(/\s?(?:\.\.\.|(?<=\s)…)\s*/g, '…')
 .replace(/…(?<=(?:\w|[a-z][’\'\"\”])…)…?\.?(?=[A-Z]|[a-z])/g, '…⅞⅘ ')//thin space
 .replace(/⅞⅘\s(?=[TYVW])/g, ' ').replace(/⅞⅘/g, '')
 .replace(/…(?<=\W[\"\"‘“].)\s/g, '…')
