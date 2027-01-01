@@ -66,9 +66,6 @@ imgs.push(Y); return "䷢䷢䷢"+imgs.length;})
 .replace(/…(?<=\W[\"\"‘“].)\s/g, '…')
 .replace(/…(?<![\w\'\"”’\]\?]…)…?\s\b/g, '…')
 .replace(/…(?<=[^’\'](\b\w+)…)\s\1\B/gi, '…$1')//Bo…Bobby!!
-//↓exceptions
-.replace(/…(?=(?:Some|Not)\b(?<=So…Some|No…Not))/g, '… ')
-//↑
 .replace(/…(?<=\b(\w+)…)…?\s\1\b/g, '… $1')//sixth space
 .replace(/…(?<![\s\w\…\"“‘\'”’\>\%\]\?]…)…?(?![\<\'\"’”\|\?])/g, ' …')
 .replace(/…\.(?<=[\s“]…\.)\s/g, '…')
